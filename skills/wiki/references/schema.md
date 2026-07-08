@@ -83,7 +83,7 @@ evolution:
     change in wiki/log.md.
 ```
 
-The example above is the **standard layout** — what `/wiki` scaffolds when no mode is chosen. Mode scaffolds (see `modes.md`) produce the same spine with their own `types:` section.
+The example above is the **standard layout** — the `/wiki` scaffold's default. Preset or custom scaffolds (see `modes.md`) produce the same spine with their own `types:` section.
 
 ---
 

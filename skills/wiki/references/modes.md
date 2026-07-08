@@ -1,12 +1,12 @@
-# Wiki Modes
+# Wiki Structure Presets
 
-Six modes cover the most common use cases. Pick the one that fits, or combine them.
+Six worked examples of vault structures. They are presets, not a menu: borrow the types that fit, combine parts of several, or build from scratch (procedure at the end of this file). The scaffold interview in the wiki skill decides which types a new vault starts with; whatever is chosen is recorded in `wiki/schema.yml` and grows later via the schema evolution procedure. Start minimal and let content demand structure.
 
-Every mode shares the same spine: `wiki/index.md` (master catalog), `wiki/log.md` (append-only operation log, newest entries first), and `wiki/hot.md` (recent-context cache, ~500 words). The ingest, query, lint, save, fold, and autoresearch skills all read these exact paths, so do not relocate them. Modes differ only in their content folders and frontmatter schemas.
+Every preset shares the same spine: `wiki/index.md` (master catalog), `wiki/log.md` (append-only operation log, newest entries first), and `wiki/hot.md` (recent-context cache, ~500 words). The ingest, query, lint, save, fold, and autoresearch skills all read these exact paths, so do not relocate them. Presets differ only in their content folders and frontmatter schemas.
 
 ---
 
-## Mode A: Website / Sitemap
+## Preset A: Website / Sitemap
 
 Use when: "build a sitemap wiki for my website", "map content gaps", "SEO audit wiki"
 
@@ -51,7 +51,7 @@ Key wiki pages to create: `[[Site Overview]]`, `[[Navigation Structure]]`, `[[Co
 
 ---
 
-## Mode B: GitHub / Repository
+## Preset B: GitHub / Repository
 
 Use when: "map my codebase", "architecture wiki for my repo", "understand this project"
 
@@ -93,7 +93,7 @@ Key wiki pages to create: `[[Architecture Overview]]`, `[[Data Flow]]`, `[[Tech 
 
 ---
 
-## Mode C: Business / Project
+## Preset C: Business / Project
 
 Use when: "project wiki", "competitive intelligence", "team knowledge base", "meeting notes"
 
@@ -132,7 +132,7 @@ Key wiki pages to create: `[[Project Overview]]`, `[[Stakeholder Map]]`, `[[Deci
 
 ---
 
-## Mode D: Personal / Second Brain
+## Preset D: Personal / Second Brain
 
 Use when: "personal second brain", "track my goals", "journal synthesis", "life wiki"
 
@@ -166,13 +166,13 @@ updated: YYYY-MM-DD
 ---
 ```
 
-Hot cache note: `wiki/hot.md` is a ~500-word file Claude updates at the end of each session. It captures current focus areas, recent wins, and open threads. This prevents Claude from having to crawl the whole wiki to answer "where were we?". (All modes have this file; it earns its keep most in this mode.)
+Hot cache note: `wiki/hot.md` is a ~500-word file Claude updates at the end of each session. It captures current focus areas, recent wins, and open threads. This prevents Claude from having to crawl the whole wiki to answer "where were we?". (All vaults have this file; it earns its keep most in this preset.)
 
 Key wiki pages to create: `[[North Star]]`, `[[Weekly Review Template]]`, `[[Annual Goals]]`
 
 ---
 
-## Mode E: Research
+## Preset E: Research
 
 Use when: "research wiki on [topic]", "track papers I'm reading", "build a thesis"
 
@@ -213,7 +213,7 @@ Key wiki pages to create: `[[Research Overview]]`, `[[Key Claims Map]]`, `[[Open
 
 ---
 
-## Mode F: Book / Course
+## Preset F: Book / Course
 
 Use when: "companion wiki for a book", "course notes wiki", "as I read [title]"
 
@@ -249,12 +249,26 @@ Key wiki pages to create: `[[Book Overview]]`, `[[Theme Map]]`, `[[Character / E
 
 ---
 
-## Combining Modes
+## Combining Presets
 
-You can combine modes. Examples:
+You can combine presets. Examples:
 
-- "GitHub repo + research on the AI approach used" -> Mode B folders + Mode E papers/ folder
-- "My SaaS business + second brain" -> Mode C intel/ + Mode D goals/
-- "YouTube channel" -> Mode F (content as "book") + Mode E (research on topics covered)
+- "GitHub repo + research on the AI approach used" -> Preset B folders + Preset E papers/ folder
+- "My SaaS business + second brain" -> Preset C intel/ + Preset D goals/
+- "YouTube channel" -> Preset F (content as "book") + Preset E (research on topics covered)
 
-When combining, keep folder names distinct. Don't merge `decisions/` from Mode B and Mode C into one folder.
+When combining, keep folder names distinct. Don't merge `decisions/` from Preset B and Preset C into one folder.
+
+---
+
+## Building From Scratch
+
+No preset fits some domains. That is expected — deriving types from the content beats forcing a preset. Procedure:
+
+1. Ask what the vault will be asked for. Retrieval targets become types: a personal practice library retrieves frameworks, practices, and applications, so those are its types — not generic "concepts".
+2. Name folders after the types: `wiki/frameworks/`, `wiki/practices/`, `wiki/applications/`.
+3. Start minimal: 3-6 content types. The schema evolution procedure (see `schema.md`) adds a type once 3+ pages don't fit the existing ones.
+4. Give each type the baseline frontmatter (`type`, `status`, `created`, `updated`, `tags`) plus only the fields the user will actually filter or query on. Fifteen speculative fields on day zero help nobody.
+5. Record it all in `wiki/schema.yml` and derive `_templates/` from it.
+
+Keep a `source` type ("where did this come from") in almost every vault — ingest and autoresearch file source summaries, and provenance is what makes claims checkable later.
