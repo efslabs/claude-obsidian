@@ -1,4 +1,4 @@
-version: 1
+version: 1  # format: skills/wiki/references/schema.md (canonical) — keep in sync
 purpose: "Seed vault for the claude-obsidian plugin: documents the LLM Wiki pattern, the plugin ecosystem, and the DragonScale Memory extension"
 
 spine:

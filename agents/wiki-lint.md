@@ -49,7 +49,7 @@ Both items 8 and 9 are opt-in. Before running them:
 
 If the vault has not adopted DragonScale, skip items 8 and 9. The other checks still run.
 
-Full procedure, schema for the `## Address Validation` and `## Semantic Tiling` sub-sections of the lint report, and banded-threshold behavior are documented in `skills/wiki-lint/SKILL.md`. This agent follows that skill spec.
+Full procedures, lint-report sub-section formats, and banded-threshold behavior are documented in `skills/wiki-lint/references/dragonscale-address-validation.md` and `skills/wiki-lint/references/dragonscale-tiling.md`. This agent follows those specs; read them only when the corresponding detection guard passes.
 
 ## Output
 

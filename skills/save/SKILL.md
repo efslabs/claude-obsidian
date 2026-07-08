@@ -20,7 +20,7 @@ The wiki compounds. Save often.
 
 ## Note Type Decision
 
-Read `wiki/schema.yml` first. If it exists, choose among the types it declares and file into their folders, honoring each type's required frontmatter (contract: `skills/wiki/references/schema.md`). The table below is the standard-layout default, used when no schema exists. `decision` and `session` notes are meta pages — they go in the schema's `meta_folders.meta` folder (`wiki/meta/` by default) in either case.
+Read `wiki/schema.yml` first and choose among its declared types; the table below is the no-schema fallback. `decision` and `session` notes are meta pages (`meta_folders.meta`, `wiki/meta/` by default) either way. Contract: `skills/wiki/references/schema.md`.
 
 Determine the best type from the conversation content:
 
