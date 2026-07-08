@@ -2,7 +2,7 @@
 
 All notable changes to claude-obsidian. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [SemVer](https://semver.org/).
 
-## [Unreleased]
+## [1.8.0] - 2026-07-08
 
 ### Added
 
@@ -10,8 +10,11 @@ All notable changes to claude-obsidian. Format: [Keep a Changelog](https://keepa
 
 - **Schema conformance lint check**: `wiki-lint` (skill and agent) now validates the vault against `wiki/schema.yml` when it exists — type/folder mismatches, undeclared types, missing declared folders/indexes/templates, folders the schema does not account for, and per-type required frontmatter. Skipped entirely (not even informational) when no schema exists, matching the DragonScale opt-in posture. Lint observes only; it never moves pages or edits the schema.
 
+- **Granularity / Atomization ingest guidance restored**: the "one page per independently retrievable unit" section of `skills/wiki-ingest/SKILL.md` (single-idea sources stay whole; compiled lists split into one page per item plus a hub; bundled sources split by topic; splits proposed for user approval) was collateral damage of the Mode G revert despite being mode-agnostic. Restored, with a note tying page granularity to the schema's types-as-retrieval-targets framing.
+
 ### Changed
 
+- **Modes A-F are now structure presets**: `skills/wiki/references/modes.md` is reframed from "pick one of six" to six worked examples feeding a scaffold interview — borrow types, combine presets, or build from scratch via a new documented procedure (derive types from what the vault will be asked for; start minimal with 3-6 types; let schema evolution add more). `/wiki` SCAFFOLD now interviews first (purpose → draft structure → confirm types) instead of leading with mode selection, and the generated vault CLAUDE.md records "Structure: [presets or custom]" instead of a mode letter.
 - **`save`, `autoresearch`, `wiki-query`, and `canvas` are schema-aware**: all remaining page-writing skills now read `wiki/schema.yml` and file into the folders it declares (save's type table, autoresearch's filing folders, and wiki-query's answer filing are now standard-layout fallbacks used only when no schema exists; canvas honors `meta_folders.canvases`). `wiki-fold` needs no change — it only touches the invariant spine files.
 - **`wiki-ingest` is schema-aware**: `skills/wiki-ingest/SKILL.md` and the parallel batch agent `agents/wiki-ingest.md` now read `wiki/schema.yml` first and file every page per the schema's type → folder map, updating the sub-indexes the schema declares. Content fitting no declared type triggers schema evolution (interactive skill) or is reported as a type gap (batch agent) rather than being shoehorned into the nearest folder. Schema-less vaults fall back to the standard layout unchanged. The batch agent previously hardcoded `wiki/sources/`, `wiki/entities/`, and `wiki/concepts/` with no awareness of the vault's chosen structure.
 
@@ -26,6 +29,10 @@ All notable changes to claude-obsidian. Format: [Keep a Changelog](https://keepa
 - **PostToolUse auto-commit hook**: `hooks/hooks.json` no longer auto-commits `wiki/`, `.raw/`, or `.vault-meta/` changes after Write/Edit tool calls. Staging and committing are now entirely the user's responsibility. `skills/wiki-fold/SKILL.md`, `skills/wiki-ingest/SKILL.md`, `docs/dragonscale-guide.md`, and the editor-integration rule files updated to drop references to the hook.
 - **Community Footer instruction** in `skills/wiki/SKILL.md`: the plugin no longer instructs Claude to append a promotional footer (Skool community links) after major operations.
 - **Codex CLI, OpenCode, Cursor, and Windsurf support**: removed `.cursor/` and `.windsurf/` rule directories. `bin/setup-multi-agent.sh` now wires up Gemini CLI only (Claude Code auto-discovers via `.claude-plugin/`). `AGENTS.md`, `README.md`, and `skills/wiki-ingest/SKILL.md` updated to drop references to these agents.
+
+## [1.7.0] - [1.7.3] - 2026-05-24 to 2026-05-26
+
+Retroactive summary; no entries were recorded at the time. Fork rebrand AgriciDaniel → efslabs (1.7.0). Mode G "Guidebook / Personal Practice Library" scaffold mode added (1.7.0), trimmed (1.7.1), and fully reverted (1.7.3, PR #2). Net effect beyond the rebrand: none.
 
 ## [1.6.0] - 2026-04-24
 
