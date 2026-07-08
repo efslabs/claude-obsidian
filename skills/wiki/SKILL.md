@@ -51,6 +51,8 @@ wiki/
 └── meta/               # dashboards, lint reports, conventions
 ```
 
+`index.md`, `log.md`, `hot.md`, and `overview.md` are the invariant spine: every mode in `references/modes.md` keeps them at these exact paths, because all sub-skills read them there. The content folders shown above (`sources/`, `entities/`, `concepts/`, …) are the default layout; mode scaffolds swap in their own content folders around the same spine.
+
 Dot-prefixed folders (`.raw/`) are hidden in Obsidian's file explorer and graph view. Use this for source documents.
 
 ---
@@ -151,13 +153,9 @@ Target: [absolute path of working directory]
 
 ## Folders to create
 wiki/
-wiki/sources/
-wiki/entities/
-wiki/concepts/
-wiki/domains/
-wiki/comparisons/
-wiki/questions/
-wiki/meta/
+wiki/[content folders from the chosen mode, per references/modes.md —
+      e.g. sources/, entities/, concepts/, domains/, comparisons/,
+      questions/, meta/ for the standard layout]
 _templates/
 _attachments/
 .obsidian/snippets/
@@ -167,10 +165,8 @@ _attachments/
 - wiki/log.md             (type: meta, append-only)
 - wiki/hot.md             (type: meta, ~500 words)
 - wiki/overview.md        (type: meta)
-- wiki/entities/_index.md (type: index)
-- wiki/concepts/_index.md (type: index)
-- wiki/domains/_index.md  (type: index)
-- _templates/source.md, entity.md, concept.md, …
+- wiki/[folder]/_index.md (type: index — one per content folder)
+- _templates/[one per note type in the chosen mode]
 - .obsidian/snippets/vault-colors.css   (4 custom callouts)
 - CLAUDE.md                              (vault root, see preview below)
 
