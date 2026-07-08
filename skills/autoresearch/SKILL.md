@@ -92,6 +92,8 @@ Max rounds: 3 (as set in program.md). Stop when depth is reached or max rounds h
 
 ## Filing Results
 
+Read `wiki/schema.yml` first and file into the folders it declares for source, concept, entity, and synthesis/question content, honoring each type's required frontmatter (contract: `skills/wiki/references/schema.md`). The folders below are the standard-layout defaults, used when no schema exists. Findings that fit no declared type: propose a new type per the schema's evolution procedure rather than shoehorning.
+
 After research is complete, create these pages:
 
 **wiki/sources/**. One page per major reference found

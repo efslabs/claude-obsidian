@@ -129,6 +129,8 @@ Use sub-indexes when the question is scoped to one domain. Avoid reading the ful
 
 Good answers compound into the wiki. Don't let insights disappear into chat history.
 
+File the answer into the vault schema's question-type folder — read `wiki/schema.yml` if you haven't already; `wiki/questions/` is the standard-layout default when no schema exists.
+
 When filing an answer:
 
 ```yaml
@@ -150,7 +152,7 @@ status: developing
 
 Then write the answer as the page body. Include citations. Link every mentioned concept or entity.
 
-After filing, add an entry to `wiki/index.md` under Questions and append to `wiki/log.md`.
+After filing, add an entry to `wiki/index.md` under the matching type section and append to `wiki/log.md`.
 
 ---
 

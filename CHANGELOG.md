@@ -10,6 +10,7 @@ All notable changes to claude-obsidian. Format: [Keep a Changelog](https://keepa
 
 ### Changed
 
+- **`save`, `autoresearch`, `wiki-query`, and `canvas` are schema-aware**: all remaining page-writing skills now read `wiki/schema.yml` and file into the folders it declares (save's type table, autoresearch's filing folders, and wiki-query's answer filing are now standard-layout fallbacks used only when no schema exists; canvas honors `meta_folders.canvases`). `wiki-fold` needs no change — it only touches the invariant spine files.
 - **`wiki-ingest` is schema-aware**: `skills/wiki-ingest/SKILL.md` and the parallel batch agent `agents/wiki-ingest.md` now read `wiki/schema.yml` first and file every page per the schema's type → folder map, updating the sub-indexes the schema declares. Content fitting no declared type triggers schema evolution (interactive skill) or is reported as a type gap (batch agent) rather than being shoehorned into the nearest folder. Schema-less vaults fall back to the standard layout unchanged. The batch agent previously hardcoded `wiki/sources/`, `wiki/entities/`, and `wiki/concepts/` with no awareness of the vault's chosen structure.
 
 ### Fixed
