@@ -1,0 +1,61 @@
+version: 1
+purpose: "Seed vault for the claude-obsidian plugin: documents the LLM Wiki pattern, the plugin ecosystem, and the DragonScale Memory extension"
+
+spine:
+  index: wiki/index.md
+  log: wiki/log.md
+  hot: wiki/hot.md
+  overview: wiki/overview.md
+
+types:
+  concept:
+    folder: wiki/concepts/
+    index: wiki/concepts/_index.md
+    template: _templates/concept.md
+    description: "ideas, patterns, frameworks"
+    frontmatter:
+      required: [type, status, created, updated, tags]
+      optional: [aliases, sources, address]
+  entity:
+    folder: wiki/entities/
+    index: wiki/entities/_index.md
+    template: _templates/entity.md
+    description: "people, orgs, products, repos"
+    frontmatter:
+      required: [type, status, created, updated, tags]
+      optional: [address]
+  source:
+    folder: wiki/sources/
+    index: wiki/sources/_index.md
+    template: _templates/source.md
+    description: "one summary page per raw source"
+    frontmatter:
+      required: [type, status, created, updated, tags]
+      optional: [address]
+  question:
+    folder: wiki/questions/
+    template: _templates/question.md
+    description: "filed answers to user queries"
+    frontmatter:
+      required: [type, status, created, updated, tags]
+      optional: [address]
+  comparison:
+    folder: wiki/comparisons/
+    template: _templates/comparison.md
+    description: "side-by-side analyses"
+    frontmatter:
+      required: [type, status, created, updated, tags]
+      optional: [address]
+
+meta_folders:
+  meta: wiki/meta/          # dashboards, lint reports, tiling reports, session notes
+  canvases: wiki/canvases/  # canvas files
+  folds: wiki/folds/        # DragonScale fold pages (opt-in, use fold_id not address)
+
+evolution:
+  trigger: "3+ pages that fit no existing type"
+  procedure: >
+    Propose the new type to the user with a name, folder, and frontmatter
+    sketch. On approval: add it to this file, create the folder and
+    _index.md, derive a template into _templates/, and record the schema
+    change in wiki/log.md.
