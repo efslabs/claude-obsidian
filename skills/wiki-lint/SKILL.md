@@ -25,8 +25,9 @@ Work through these in order:
 6. **Frontmatter gaps**. Pages missing required fields (type, status, created, updated, tags).
 7. **Empty sections**. Headings with no content underneath.
 8. **Stale index entries**. Items in `wiki/index.md` pointing to renamed or deleted pages.
-9. **Address validity** (DragonScale Mechanism 2). For every page that has an `address:` frontmatter field, validate the format. See the **Address Validation** section below.
-10. **Semantic tiling** (DragonScale Mechanism 3, opt-in). Flag candidate duplicate pages (across all scanned types, not just concepts) via embedding cosine similarity. See the **Semantic Tiling** section below.
+9. **Schema conformance**. If `wiki/schema.yml` exists, validate pages and structure against it. See the **Schema Conformance** section below.
+10. **Address validity** (DragonScale Mechanism 2). For every page that has an `address:` frontmatter field, validate the format. See the **Address Validation** section below.
+11. **Semantic tiling** (DragonScale Mechanism 3, opt-in). Flag candidate duplicate pages (across all scanned types, not just concepts) via embedding cosine similarity. See the **Semantic Tiling** section below.
 
 ---
 
@@ -96,6 +97,38 @@ During lint, flag pages that violate the style guide:
 - Missing source citations where claims are made
 - Uncertainty not flagged with `> [!gap]`
 - Contradictions not flagged with `> [!contradiction]`
+
+---
+
+## Schema Conformance
+
+Runs only if `wiki/schema.yml` exists. When it is absent, skip this section entirely — no flags, not even informational. Pre-schema vaults are not penalized; the wiki skill's ADOPT operation generates a schema on request.
+
+When present, read the schema (format: `skills/wiki/references/schema.md`) and check:
+
+1. **Type/folder mismatch**: every page whose frontmatter `type` is declared in the schema must live in that type's `folder`. A `concept` page sitting in `wiki/entities/` is an **error**.
+2. **Undeclared types**: pages whose frontmatter `type` appears in no schema entry (and is not `meta` or `fold`). **Warning** — either the type belongs in the schema (run the evolution procedure) or the page is mistyped.
+3. **Missing structure**: every declared type's `folder` must exist, and any declared `index` or `template` path must exist. **Errors.**
+4. **Unaccounted folders**: folders under `wiki/` that are neither a declared type's folder nor a `meta_folders` entry. **Warning** — schema drift; the folder was created without updating the schema.
+5. **Frontmatter contract**: pages missing fields from their type's `frontmatter.required` list. This sharpens check 6 (Frontmatter Gaps) with per-type requirements instead of the global five.
+
+Lint observes only. Do not move pages, create folders, or edit `wiki/schema.yml` during lint. Fixes are user-approved follow-ups; new types go through the schema evolution procedure.
+
+### Output section in the lint report
+
+```markdown
+## Schema Conformance
+- Schema: wiki/schema.yml (version N, M types declared)
+- Pages checked: N (X conforming, Y errors, Z warnings)
+
+### Errors
+- [[Page Name]]: type `concept` but filed in `wiki/entities/` (schema says `wiki/concepts/`).
+- Type `question` declares template `_templates/question.md`, which does not exist.
+
+### Warnings
+- [[Page Name]]: type `practice` is not declared in the schema. Add it via evolution, or retype the page.
+- Folder `wiki/experiments/` is not accounted for by the schema.
+```
 
 ---
 
