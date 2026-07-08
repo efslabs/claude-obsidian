@@ -2,6 +2,17 @@
 
 All notable changes to claude-obsidian. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [SemVer](https://semver.org/).
 
+## [1.9.0] - 2026-07-08
+
+Simplification pass following a re-read of Karpathy's gist and a survey of community LLM-wiki implementations: prescription stays on the operational contract (spine, schema conformance), volume comes down everywhere else.
+
+### Changed
+
+- **DragonScale procedures extracted to on-demand references**: the inline Address Assignment section of `wiki-ingest` and the Address Validation + Semantic Tiling sections of `wiki-lint` moved to `skills/wiki-ingest/references/dragonscale-addresses.md`, `skills/wiki-lint/references/dragonscale-address-validation.md`, and `skills/wiki-lint/references/dragonscale-tiling.md`. The SKILL files keep only the cheap feature-detection guards plus pointers, loaded further only when a guard passes. Cuts the always-loaded prompt surface by ~250 lines (wiki-lint 400 → 226, wiki-ingest 361 → 284) with no behavior change.
+- **Schema contract stated once**: the per-skill "read schema.yml first" paragraphs in `wiki-ingest`, `save`, and `autoresearch` compressed to one-liners pointing at `skills/wiki/references/schema.md`, now marked as the canonical format definition; the `bin/setup-vault.sh` starter schema and the seed vault's `wiki/schema.yml` carry keep-in-sync comments naming it.
+- **Scaffold is minimal by default**: no hub pages, per-folder `_index.md` sub-indexes, or dashboards at scaffold time — day-zero stubs are lint debt. Structure grows with content: a type's `_index.md` is created (and its `index:` line added to `wiki/schema.yml`) once its folder reaches ~10 pages; index sections split past ~50 entries. Preset "Key wiki pages to create" lists are demoted to "Pages that typically emerge", and starter schemas omit `index:` declarations so lint's declared-path check passes on fresh vaults.
+- **Preset frontmatter trimmed to queryable fields**: each preset now shows the baseline five fields (`type`, `status`, `created`, `updated`, `tags`) plus only fields worth filtering on — Preset A drops nine speculative SEO fields, Preset B six, others similar — matching the from-scratch rule; further fields arrive via schema evolution when a real query needs them.
+
 ## [1.8.0] - 2026-07-08
 
 ### Added

@@ -136,13 +136,14 @@ Triggers: any of `--dry-run`, `dry-run`, `preview`, or `plan` in the user's invo
 2. Draft the structure. Read `references/modes.md` — six worked presets plus a build-from-scratch procedure. Borrow the types that fit, combine presets, or derive types from the domain when none fit. Propose 3-6 content types maximum: start minimal, schema evolution adds types when content demands them.
 3. Confirm the proposal with the user: type names, folders, one-line descriptions. Adjust until it fits.
 4. Create the folder structure under `wiki/` per the confirmed types.
-5. Create hub pages + `_index.md` sub-indexes.
-6. Create `wiki/index.md`, `wiki/log.md`, `wiki/hot.md`, `wiki/overview.md`.
-7. Create `wiki/schema.yml` recording the confirmed structure: page types, folders, sub-indexes, templates, frontmatter contracts. Read `references/schema.md` for the format.
-8. Create `_templates/` files for each note type declared in the schema.
-9. Apply visual customization. Read `references/css-snippets.md`. Create `.obsidian/snippets/vault-colors.css`.
-10. Create the vault CLAUDE.md using the template below.
-11. Present the structure and ask: "Want to adjust anything before we start?"
+5. Create `wiki/index.md`, `wiki/log.md`, `wiki/hot.md`, `wiki/overview.md`.
+6. Create `wiki/schema.yml` recording the confirmed structure: page types, folders, templates, frontmatter contracts. Read `references/schema.md` for the format.
+7. Create `_templates/` files for each note type declared in the schema.
+8. Apply visual customization. Read `references/css-snippets.md`. Create `.obsidian/snippets/vault-colors.css`.
+9. Create the vault CLAUDE.md using the template below.
+10. Present the structure and ask: "Want to adjust anything before we start?"
+
+**Structure grows with content — do not front-load it.** Do not create hub pages, per-folder `_index.md` sub-indexes, or dashboards at scaffold time; day-zero stubs are lint debt, not structure. Create a type's `_index.md` (and add its `index:` line to `wiki/schema.yml`) once its folder holds roughly 10+ pages, and split any index section that grows past ~50 entries.
 
 ### Steps (dry-run mode)
 
@@ -169,7 +170,6 @@ _attachments/
 - wiki/hot.md             (type: meta, ~500 words)
 - wiki/overview.md        (type: meta)
 - wiki/schema.yml         (machine-readable structure map, see references/schema.md)
-- wiki/[folder]/_index.md (type: index — one per content folder)
 - _templates/[one per note type in the schema]
 - .obsidian/snippets/vault-colors.css   (4 custom callouts)
 - CLAUDE.md                              (vault root, see preview below)
@@ -179,6 +179,7 @@ _attachments/
 
 ## Other actions
 - No .raw/ files touched
+- No hub pages, _index.md sub-indexes, or dashboards (created later, once folders grow to ~10+ pages)
 EOF
 ```
 

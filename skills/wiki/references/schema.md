@@ -6,6 +6,8 @@ Why it exists: the scaffold-time structure choice used to live only in prose (th
 
 Location: `wiki/schema.yml`. It lives with the content it describes and travels with the vault. Obsidian hides non-`.md` files by default, so it does not clutter the explorer. Do NOT place it in `.vault-meta/` — that directory's existence is part of DragonScale feature detection, and the schema is core, not opt-in.
 
+This file is the canonical definition of the format. The starter schema in `bin/setup-vault.sh` and the plugin seed vault's `wiki/schema.yml` are derived copies — update them when this file changes.
+
 ---
 
 ## Format
@@ -24,6 +26,9 @@ spine:
 
 # Content page types. One entry per type; `folder` is required,
 # `index` and `template` are optional (omit if the folder has none).
+# Declare `index:` only once the _index.md actually exists — typically
+# when a folder reaches ~10 pages. Lint treats every declared path as
+# required, so a fresh scaffold should omit index lines.
 types:
   concept:
     folder: wiki/concepts/

@@ -4,6 +4,8 @@ Six worked examples of vault structures. They are presets, not a menu: borrow th
 
 Every preset shares the same spine: `wiki/index.md` (master catalog), `wiki/log.md` (append-only operation log, newest entries first), and `wiki/hot.md` (recent-context cache, ~500 words). The ingest, query, lint, save, fold, and autoresearch skills all read these exact paths, so do not relocate them. Presets differ only in their content folders and frontmatter schemas.
 
+Preset frontmatter shows the baseline five fields (`type`, `status`, `created`, `updated`, `tags`) plus only fields worth filtering or querying on. Add more via schema evolution when a real query needs them, not speculatively at scaffold time.
+
 ---
 
 ## Preset A: Website / Sitemap
@@ -31,15 +33,6 @@ Frontmatter for `wiki/pages/` notes:
 type: page
 url: "https://example.com/page-slug"
 status: live          # live | redirect | 404 | stub | no-index
-title: ""
-h1: ""
-meta_description: ""
-word_count: 0
-has_schema: false
-indexed: true
-canonical: ""
-internal_links_in: 0
-internal_links_out: 0
 last_crawled: YYYY-MM-DD
 tags: [page]
 created: YYYY-MM-DD
@@ -47,7 +40,7 @@ updated: YYYY-MM-DD
 ---
 ```
 
-Key wiki pages to create: `[[Site Overview]]`, `[[Navigation Structure]]`, `[[Content Gaps]]`, `[[Redirect Map]]`, `[[Keyword Clusters]]`
+Pages that typically emerge: `[[Site Overview]]`, `[[Navigation Structure]]`, `[[Content Gaps]]`, `[[Redirect Map]]`, `[[Keyword Clusters]]`
 
 ---
 
@@ -77,19 +70,14 @@ type: module           # module | component | decision | dependency | flow
 path: "src/auth/"
 status: active         # active | deprecated | experimental | planned
 language: typescript
-purpose: ""
-maintainer: ""
-last_updated: YYYY-MM-DD
-linked_issues: []
 depends_on: []
-used_by: []
 tags: [module]
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
 ---
 ```
 
-Key wiki pages to create: `[[Architecture Overview]]`, `[[Data Flow]]`, `[[Tech Stack]]`, `[[Dependency Graph]]`, `[[Key Decisions]]`
+Pages that typically emerge: `[[Architecture Overview]]`, `[[Data Flow]]`, `[[Tech Stack]]`, `[[Dependency Graph]]`, `[[Key Decisions]]`
 
 ---
 
@@ -117,18 +105,15 @@ Frontmatter for `wiki/decisions/` notes:
 ---
 type: decision         # stakeholder | decision | deliverable | intel | meeting | competitor
 status: active         # active | pending | done | blocked | superseded
-priority: 3            # 1 (highest) to 5 (lowest)
-date: YYYY-MM-DD
 owner: ""
 due_date: ""
-context: ""
 tags: [decision]
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
 ---
 ```
 
-Key wiki pages to create: `[[Project Overview]]`, `[[Stakeholder Map]]`, `[[Decision Log]]`, `[[Competitor Landscape]]`
+Pages that typically emerge: `[[Project Overview]]`, `[[Stakeholder Map]]`, `[[Decision Log]]`, `[[Competitor Landscape]]`
 
 ---
 
@@ -157,9 +142,7 @@ Frontmatter for `wiki/goals/` notes:
 type: goal             # goal | concept | person | area | resource | reflection
 status: active         # active | paused | completed | abandoned
 area: career           # health | career | finance | creative | relationships | growth
-priority: 1
 target_date: YYYY-MM-DD
-progress: 0            # 0-100 percent
 tags: [goal]
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
@@ -168,7 +151,7 @@ updated: YYYY-MM-DD
 
 Hot cache note: `wiki/hot.md` is a ~500-word file Claude updates at the end of each session. It captures current focus areas, recent wins, and open threads. This prevents Claude from having to crawl the whole wiki to answer "where were we?". (All vaults have this file; it earns its keep most in this preset.)
 
-Key wiki pages to create: `[[North Star]]`, `[[Weekly Review Template]]`, `[[Annual Goals]]`
+Pages that typically emerge: `[[North Star]]`, `[[Weekly Review Template]]`, `[[Annual Goals]]`
 
 ---
 
@@ -198,9 +181,6 @@ type: paper            # paper | concept | entity | thesis | gap
 status: summarized     # raw | summarized | synthesized | superseded
 year: 2024
 authors: []
-venue: ""
-key_claim: ""
-methodology: ""
 contradicts: []
 supports: []
 tags: [paper]
@@ -209,7 +189,7 @@ updated: YYYY-MM-DD
 ---
 ```
 
-Key wiki pages to create: `[[Research Overview]]`, `[[Key Claims Map]]`, `[[Open Questions]]`, `[[Methodology Comparison]]`
+Pages that typically emerge: `[[Research Overview]]`, `[[Key Claims Map]]`, `[[Open Questions]]`, `[[Methodology Comparison]]`
 
 ---
 
@@ -238,14 +218,13 @@ Frontmatter for `wiki/concepts/` notes:
 type: concept          # concept | character | theme | chapter | synthesis
 status: developing     # stub | developing | mature
 source_chapters: []
-first_appearance: ""
 tags: [concept]
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
 ---
 ```
 
-Key wiki pages to create: `[[Book Overview]]`, `[[Theme Map]]`, `[[Character / Expert Index]]`, `[[My Takeaways]]`
+Pages that typically emerge: `[[Book Overview]]`, `[[Theme Map]]`, `[[Character / Expert Index]]`, `[[My Takeaways]]`
 
 ---
 

@@ -23,7 +23,7 @@ mkdir -p "$VAULT/_templates"
 # filing pages. Never overwrite an existing schema.
 if [ ! -f "$VAULT/wiki/schema.yml" ]; then
 cat > "$VAULT/wiki/schema.yml" << 'EOF'
-version: 1
+version: 1  # format: skills/wiki/references/schema.md (canonical) — keep in sync
 purpose: ""  # filled in by /wiki scaffold
 
 spine:
@@ -35,21 +35,18 @@ spine:
 types:
   concept:
     folder: wiki/concepts/
-    index: wiki/concepts/_index.md
     template: _templates/concept.md
     description: "ideas, patterns, frameworks"
     frontmatter:
       required: [type, status, created, updated, tags]
   entity:
     folder: wiki/entities/
-    index: wiki/entities/_index.md
     template: _templates/entity.md
     description: "people, orgs, products, repos"
     frontmatter:
       required: [type, status, created, updated, tags]
   source:
     folder: wiki/sources/
-    index: wiki/sources/_index.md
     template: _templates/source.md
     description: "one summary page per raw source"
     frontmatter:
