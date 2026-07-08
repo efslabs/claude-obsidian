@@ -20,6 +20,8 @@ The wiki compounds. Save often.
 
 ## Note Type Decision
 
+Read `wiki/schema.yml` first. If it exists, choose among the types it declares and file into their folders, honoring each type's required frontmatter (contract: `skills/wiki/references/schema.md`). The table below is the standard-layout default, used when no schema exists. `decision` and `session` notes are meta pages — they go in the schema's `meta_folders.meta` folder (`wiki/meta/` by default) in either case.
+
 Determine the best type from the conversation content:
 
 | Type | Folder | Use when |
@@ -38,9 +40,9 @@ If the user specifies a type, use that. If not, pick the best fit based on the c
 
 1. **Scan** the current conversation. Identify the most valuable content to preserve.
 2. **Ask** (if not already named): "What should I call this note?" Keep the name short and descriptive.
-3. **Determine** note type using the table above.
+3. **Determine** note type from the vault's schema types (or the table above when no schema exists).
 4. **Extract** all relevant content from the conversation. Rewrite it in declarative present tense (not "the user asked" but the actual content itself).
-5. **Create** the note in the correct folder with full frontmatter.
+5. **Create** the note in the type's schema folder with full frontmatter, including the type's required fields.
 6. **Collect links**: identify any wiki pages mentioned in the conversation. Add them to `related` in frontmatter.
 7. **Update** `wiki/index.md`. Add the new entry at the top of the relevant section.
 8. **Append** to `wiki/log.md`. New entry at the TOP:
