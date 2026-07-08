@@ -4,6 +4,10 @@ All notable changes to claude-obsidian. Format: [Keep a Changelog](https://keepa
 
 ## [Unreleased]
 
+### Fixed
+
+- **Mode A-F meta-file paths**: `skills/wiki/references/modes.md` prescribed `_meta/index.md` and `_meta/log.md` (and `_meta/hot-cache.md` in Mode D), while every operational skill and agent (`wiki-ingest`, `wiki-query`, `wiki-lint`, `save`, `wiki-fold`, `autoresearch`, `canvas`) plus `bin/setup-vault.sh` reads `wiki/index.md`, `wiki/log.md`, and `wiki/hot.md`. Vaults scaffolded per the mode docs were silently invisible to the rest of the toolchain. All six modes now use the shared `wiki/` spine, documented as an invariant at the top of modes.md.
+
 ### Removed
 
 - **PostToolUse auto-commit hook**: `hooks/hooks.json` no longer auto-commits `wiki/`, `.raw/`, or `.vault-meta/` changes after Write/Edit tool calls. Staging and committing are now entirely the user's responsibility. `skills/wiki-fold/SKILL.md`, `skills/wiki-ingest/SKILL.md`, `docs/dragonscale-guide.md`, and the editor-integration rule files updated to drop references to the hook.
