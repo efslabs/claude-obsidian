@@ -4,6 +4,14 @@ All notable changes to claude-obsidian. Format: [Keep a Changelog](https://keepa
 
 ## [Unreleased]
 
+### Added
+
+- **Vault schema (`wiki/schema.yml`)**: every vault now carries a machine-readable map of page types → folders → sub-indexes → templates → frontmatter contracts, generated at scaffold time. New reference doc `skills/wiki/references/schema.md` defines the format, the consumption contract (skills read the schema before filing pages; absent schema falls back to the standard layout, so existing vaults keep working), the evolution procedure (new page types are proposed when content demands them, then recorded in the schema), and an ADOPT procedure that generates a schema for existing or hand-built vaults without moving any pages. `/wiki` SCAFFOLD writes the schema (new step 6) and the vault CLAUDE.md template points to it; `bin/setup-vault.sh` provisions a starter schema; the plugin's own seed vault now carries `wiki/schema.yml`. Skill-by-skill wiring (ingest, save, autoresearch, lint conformance) lands in follow-up changes.
+
+### Changed
+
+- **`wiki-ingest` is schema-aware**: `skills/wiki-ingest/SKILL.md` and the parallel batch agent `agents/wiki-ingest.md` now read `wiki/schema.yml` first and file every page per the schema's type → folder map, updating the sub-indexes the schema declares. Content fitting no declared type triggers schema evolution (interactive skill) or is reported as a type gap (batch agent) rather than being shoehorned into the nearest folder. Schema-less vaults fall back to the standard layout unchanged. The batch agent previously hardcoded `wiki/sources/`, `wiki/entities/`, and `wiki/concepts/` with no awareness of the vault's chosen structure.
+
 ### Fixed
 
 - **Mode A-F meta-file paths**: `skills/wiki/references/modes.md` prescribed `_meta/index.md` and `_meta/log.md` (and `_meta/hot-cache.md` in Mode D), while every operational skill and agent (`wiki-ingest`, `wiki-query`, `wiki-lint`, `save`, `wiki-fold`, `autoresearch`, `canvas`) plus `bin/setup-vault.sh` reads `wiki/index.md`, `wiki/log.md`, and `wiki/hot.md`. Vaults scaffolded per the mode docs were silently invisible to the rest of the toolchain. All six modes now use the shared `wiki/` spine, documented as an invariant at the top of modes.md.

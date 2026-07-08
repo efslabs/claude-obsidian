@@ -18,6 +18,57 @@ mkdir -p "$VAULT/.raw"
 mkdir -p "$VAULT/wiki/concepts" "$VAULT/wiki/entities" "$VAULT/wiki/sources" "$VAULT/wiki/meta"
 mkdir -p "$VAULT/_templates"
 
+# ── 1b. Write wiki/schema.yml (machine-readable structure map) ───────────────
+# The schema of record for page types → folders. Skills read this before
+# filing pages. Never overwrite an existing schema.
+if [ ! -f "$VAULT/wiki/schema.yml" ]; then
+cat > "$VAULT/wiki/schema.yml" << 'EOF'
+version: 1
+purpose: ""  # filled in by /wiki scaffold
+
+spine:
+  index: wiki/index.md
+  log: wiki/log.md
+  hot: wiki/hot.md
+  overview: wiki/overview.md
+
+types:
+  concept:
+    folder: wiki/concepts/
+    index: wiki/concepts/_index.md
+    template: _templates/concept.md
+    description: "ideas, patterns, frameworks"
+    frontmatter:
+      required: [type, status, created, updated, tags]
+  entity:
+    folder: wiki/entities/
+    index: wiki/entities/_index.md
+    template: _templates/entity.md
+    description: "people, orgs, products, repos"
+    frontmatter:
+      required: [type, status, created, updated, tags]
+  source:
+    folder: wiki/sources/
+    index: wiki/sources/_index.md
+    template: _templates/source.md
+    description: "one summary page per raw source"
+    frontmatter:
+      required: [type, status, created, updated, tags]
+
+meta_folders:
+  meta: wiki/meta/
+
+evolution:
+  trigger: "3+ pages that fit no existing type"
+  procedure: >
+    Propose the new type to the user with a name, folder, and frontmatter
+    sketch. On approval: add it to this file, create the folder and
+    _index.md, derive a template into _templates/, and record the schema
+    change in wiki/log.md.
+EOF
+echo "✓ wiki/schema.yml created"
+fi
+
 # ── 2. Write graph.json ───────────────────────────────────────────────────────
 cat > "$OBSIDIAN/graph.json" << 'EOF'
 {

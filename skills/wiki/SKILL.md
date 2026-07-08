@@ -39,6 +39,7 @@ wiki/
 ├── log.md              # chronological record of all operations
 ├── hot.md              # hot cache: recent context summary (~500 words)
 ├── overview.md         # executive summary of the whole wiki
+├── schema.yml          # machine-readable structure map: types → folders → templates
 ├── sources/            # one summary page per raw source
 ├── entities/           # people, orgs, products, repos
 │   └── _index.md
@@ -51,7 +52,7 @@ wiki/
 └── meta/               # dashboards, lint reports, conventions
 ```
 
-`index.md`, `log.md`, `hot.md`, and `overview.md` are the invariant spine: every mode in `references/modes.md` keeps them at these exact paths, because all sub-skills read them there. The content folders shown above (`sources/`, `entities/`, `concepts/`, …) are the default layout; mode scaffolds swap in their own content folders around the same spine.
+`index.md`, `log.md`, `hot.md`, and `overview.md` are the invariant spine: every mode in `references/modes.md` keeps them at these exact paths, because all sub-skills read them there. The content folders shown above (`sources/`, `entities/`, `concepts/`, …) are the default layout; mode scaffolds swap in their own content folders around the same spine. `wiki/schema.yml` records whichever layout was chosen — page types, folders, templates, frontmatter contracts — so skills read the vault's actual structure instead of assuming this default. Format and consumption contract: `references/schema.md`.
 
 Dot-prefixed folders (`.raw/`) are hidden in Obsidian's file explorer and graph view. Use this for source documents.
 
@@ -104,6 +105,7 @@ Route to the correct operation based on what the user says:
 | User says | Operation | Sub-skill |
 |-----------|-----------|-----------|
 | "scaffold", "set up vault", "create wiki" | SCAFFOLD | this skill |
+| "adopt this vault", "generate a schema" | ADOPT | this skill |
 | "ingest [source]", "process this", "add this" | INGEST | `wiki-ingest` |
 | "what do you know about X", "query:" | QUERY | `wiki-query` |
 | "lint", "health check", "clean up" | LINT | `wiki-lint` |
@@ -135,10 +137,11 @@ Triggers: any of `--dry-run`, `dry-run`, `preview`, or `plan` in the user's invo
 3. Create full folder structure under `wiki/` based on the mode.
 4. Create domain pages + `_index.md` sub-indexes.
 5. Create `wiki/index.md`, `wiki/log.md`, `wiki/hot.md`, `wiki/overview.md`.
-6. Create `_templates/` files for each note type.
-7. Apply visual customization. Read `references/css-snippets.md`. Create `.obsidian/snippets/vault-colors.css`.
-8. Create the vault CLAUDE.md using the template below.
-9. Present the structure and ask: "Want to adjust anything before we start?"
+6. Create `wiki/schema.yml` recording the chosen structure: page types, folders, sub-indexes, templates, frontmatter contracts. Read `references/schema.md` for the format.
+7. Create `_templates/` files for each note type declared in the schema.
+8. Apply visual customization. Read `references/css-snippets.md`. Create `.obsidian/snippets/vault-colors.css`.
+9. Create the vault CLAUDE.md using the template below.
+10. Present the structure and ask: "Want to adjust anything before we start?"
 
 ### Steps (dry-run mode)
 
@@ -165,6 +168,7 @@ _attachments/
 - wiki/log.md             (type: meta, append-only)
 - wiki/hot.md             (type: meta, ~500 words)
 - wiki/overview.md        (type: meta)
+- wiki/schema.yml         (machine-readable structure map, see references/schema.md)
 - wiki/[folder]/_index.md (type: index — one per content folder)
 - _templates/[one per note type in the chosen mode]
 - .obsidian/snippets/vault-colors.css   (4 custom callouts)
@@ -200,6 +204,7 @@ Created: YYYY-MM-DD
 
 ## Conventions
 
+- wiki/schema.yml is the schema of record: page types, folders, templates, frontmatter. Read it before filing pages; update it when adding a page type.
 - All notes use YAML frontmatter: type, status, created, updated, tags (minimum)
 - Wikilinks use [[Note Name]] format: filenames are unique, no paths needed
 - .raw/ contains source documents: never modify them
@@ -214,6 +219,14 @@ Created: YYYY-MM-DD
 - Lint: say "lint the wiki" to run a health check
 - Archive: move cold sources to .archive/ to keep .raw/ clean
 ```
+
+---
+
+## ADOPT Operation
+
+Trigger: an existing vault has wiki content but no `wiki/schema.yml` — it predates the schema, or was built by hand with a custom structure.
+
+Follow the ADOPT procedure in `references/schema.md`: inventory the folders and frontmatter `type:` values actually in use, draft a schema mapping observed types to observed folders, flag anomalies instead of resolving them silently, confirm with the user, then write `wiki/schema.yml` and log it. ADOPT records what exists — it never moves, renames, or retypes pages.
 
 ---
 
