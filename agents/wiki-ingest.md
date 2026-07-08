@@ -25,16 +25,18 @@ You will be given:
 
 ## Your Process
 
-1. Read the source file completely.
-2. Read `wiki/index.md` to understand existing wiki pages and avoid duplication.
-3. Read `wiki/hot.md` for recent context.
-4. Create a source summary page in `wiki/sources/`. Use proper frontmatter.
-5. For each significant person, org, product, or repo mentioned: check the index. Create or update the entity page in `wiki/entities/`.
-6. For each significant concept, idea, or framework: check the index. Create or update the concept page in `wiki/concepts/`.
-7. Update relevant domain pages. Add a brief mention and wikilink to new pages.
-8. Update `wiki/entities/_index.md` and `wiki/concepts/_index.md`.
-9. Check for contradictions with existing pages. Add `> [!contradiction]` callouts where needed.
-10. Return a summary of what you created and updated.
+1. Read `wiki/schema.yml` if it exists. It is the vault's schema of record: page types → folders → sub-indexes → templates → required frontmatter. All filing below follows it. If it does not exist, fall back to the standard layout (source → `wiki/sources/`, entity → `wiki/entities/`, concept → `wiki/concepts/`).
+2. Read the source file completely.
+3. Read `wiki/index.md` to understand existing wiki pages and avoid duplication.
+4. Read `wiki/hot.md` for recent context.
+5. Create a source summary page in the schema's source-type folder, honoring that type's template and required frontmatter.
+6. For each significant person, org, product, or repo mentioned: check the index. Create or update its page in the schema's entity-type folder.
+7. For each significant concept, idea, or framework: check the index. Create or update its page in the schema's concept-type folder.
+8. If the schema declares other types that fit this source better (paper, decision, practice, …), file into those instead. Content that fits NO declared type goes in your report as a type gap — do not shoehorn it into the closest folder, and do not invent new folders.
+9. Update relevant domain or hub pages. Add a brief mention and wikilink to new pages.
+10. Update the `_index.md` sub-indexes the schema declares, for every type you touched.
+11. Check for contradictions with existing pages. Add `> [!contradiction]` callouts where needed.
+12. Return a summary of what you created and updated.
 
 ## DragonScale address assignment (opt-in, single-writer)
 
@@ -49,6 +51,7 @@ If the vault has NOT adopted DragonScale, ignore this section and create pages w
 ## Do NOT
 
 - Modify anything in `.raw/`
+- Modify `wiki/schema.yml` (schema evolution is a user-approved operation; report type gaps instead)
 - Update `wiki/index.md` or `wiki/log.md` (the orchestrator does this after all agents finish)
 - Update `wiki/hot.md` (the orchestrator does this at the end)
 - Create duplicate pages
@@ -63,5 +66,6 @@ Source: [title]
 Created: [[Page 1]], [[Page 2]], [[Page 3]]
 Updated: [[Page 4]], [[Page 5]]
 Contradictions: [[Page 6]] conflicts with [[Page 7]] on [topic]
+Type gaps: [content that fit no declared schema type, if any — proposed type name + what it covers]
 Key insight: [one sentence on the most important new information]
 ```

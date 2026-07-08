@@ -24,7 +24,7 @@ Triggers: any of `--dry-run`, `dry-run`, `preview`, or `plan` in the user's invo
 
 ### Dry-run procedure
 
-1. Read the source completely (same as commit mode).
+1. Read `wiki/schema.yml` (if present) and the source completely (same as commit mode).
 2. Read `wiki/index.md` and `wiki/hot.md` to identify which referenced entities/concepts already exist.
 3. **Do not** call `./scripts/allocate-address.sh` — use `./scripts/allocate-address.sh --peek` instead to show the next address(es) that would be assigned, without reserving them.
 4. **Do not** write to `.raw/.manifest.json`. Show the manifest delta that would be applied.
@@ -62,6 +62,14 @@ Triggers: any of `--dry-run`, `dry-run`, `preview`, or `plan` in the user's invo
 7. **Do not** update `wiki/log.md`, `wiki/hot.md`, or any page during dry-run.
 
 After a clean dry-run, the user re-invokes without the flag to commit. Address peeks may shift between dry-run and commit if other ingests ran in between; that is expected and not an error.
+
+---
+
+## Vault Schema
+
+Read `wiki/schema.yml` before any ingest (single, batch, URL, or image). It is the vault's schema of record, mapping every page type to its folder, sub-index, template, and required frontmatter — file every page per that mapping. If the file is absent, use the standard layout (`wiki/sources/`, `wiki/entities/`, `wiki/concepts/`, …); pre-schema vaults work unchanged. Offer once, after the ingest completes, to generate a schema via the wiki skill's ADOPT operation.
+
+Content that fits no declared type triggers schema evolution instead of shoehorning: propose a new type (name, folder, frontmatter sketch) to the user; on approval add it to `wiki/schema.yml`, create the folder, `_index.md`, and template, log the schema change in `wiki/log.md`, then file the pages. Format and full contract: `skills/wiki/references/schema.md`.
 
 ---
 
@@ -156,9 +164,9 @@ Steps:
 
 1. **Read** the source completely. Do not skim.
 2. **Discuss** key takeaways with the user. Ask: "What should I emphasize? How granular?" Skip this if the user says "just ingest it."
-3. **Create** source summary in `wiki/sources/`. Use the source frontmatter schema from `references/frontmatter.md`. Assign an address per the **Address Assignment** section below.
-4. **Create or update** entity pages for every person, org, product, and repo mentioned. One page per entity. Assign addresses to new entity pages.
-5. **Create or update** concept pages for significant ideas and frameworks. Assign addresses to new concept pages.
+3. **Create** source summary in the schema's source-type folder (`wiki/sources/` in the standard layout). Use the type's template and required frontmatter (`references/frontmatter.md` covers the standard fields). Assign an address per the **Address Assignment** section below.
+4. **Create or update** entity pages for every person, org, product, and repo mentioned, in the schema's entity-type folder. One page per entity. Assign addresses to new entity pages.
+5. **Create or update** concept pages for significant ideas and frameworks, in the schema's concept-type folder. Assign addresses to new concept pages. Content that fits no declared type: see **Vault Schema** above — propose a type, don't shoehorn.
 6. **Update** relevant domain page(s) and their `_index.md` sub-indexes.
 7. **Update** `wiki/overview.md` if the big picture changed.
 8. **Update** `wiki/index.md`. Add entries for all new pages.
